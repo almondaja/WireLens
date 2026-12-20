@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0d12;
+  --color-panel: #0f141b;
+  --color-panel-2: #141b24;
+  --color-border: #1f2a36;
+  --color-accent: #22d3ee;
+  --color-accent-2: #3b82f6;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-err: #f87171;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: #dbe4ee;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body[data-theme="light"] {
+  --color-bg: #f4f6f9;
+  --color-panel: #ffffff;
+  --color-panel-2: #eef2f6;
+  --color-border: #d5dde6;
+  --color-accent: #0891b2;
+  color: #14202c;
+  color-scheme: light;
+}
+
+body[data-theme="light"] .text-zinc-300,
+body[data-theme="light"] .text-zinc-400 {
+  color: #46586b;
+}
+body[data-theme="light"] .text-zinc-500 {
+  color: #62748a;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #24303d transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #24303d;
+  border-radius: 4px;
+}
+
+.field {
+  @apply w-full bg-panel-2 border border-border rounded-md px-3 py-2 text-sm outline-none placeholder:text-zinc-600 focus:border-accent/70 transition-colors;
+}
+
+.btn {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none bg-accent/90 text-[#06222a] hover:bg-accent;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none border border-border bg-panel-2 text-zinc-300 hover:border-accent/50 hover:text-white;
+}
+
+.panel {
+  @apply bg-panel border border-border rounded-lg;
+}
+
+.panel-head {
+  @apply flex items-center justify-between gap-2 px-3 py-2 border-b border-border;
+}
+
+.panel-title {
+  @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded border border-border bg-panel-2 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.th {
+  @apply text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-500 whitespace-nowrap px-2 py-1.5;
+}
+
+.td {
+  @apply px-2 py-1 text-xs whitespace-nowrap;
+}
+
+.tab-active {
+  @apply text-accent border-accent;
+}
+
+select.field {
+  @apply py-1.5;
+}
