@@ -25,7 +25,8 @@ npm install
 npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
-npm run test       # Vitest (46 tests)
+npm run test       # Vitest unit tests (46)
+npm run test:e2e   # Playwright E2E (7 tests, uses the local Edge browser)
 npm run build      # static export → out/
 ```
 
@@ -50,6 +51,7 @@ src/
   workers/analyze.worker.ts  off-main-thread analysis
   data/samples.ts        simulated datasets
 tests/           Vitest unit tests with known vectors
+e2e/             Playwright end-to-end tests
 ```
 
 - Core parsing/analysis code never imports React.
@@ -74,7 +76,7 @@ Static export — no environment variables, no server functions.
 
 ## Known limitations
 
-- **End-to-end tests**: Playwright is specified as "where practical"; this repo ships an extensive Vitest unit suite (46 tests) but no Playwright suite — browser download/CI setup was out of scope. Manual checks were done against the static build; add Playwright when a CI browser is available.
+- **End-to-end tests**: `e2e/wirelens.spec.ts` (Playwright, 7 tests: parsing, error state, CRC vectors, tab navigation, sample pair comparison, sample loading, TXT download). The config uses the installed Microsoft Edge (`channel: "msedge"`) because the Chromium download is blocked in this environment; run `npx playwright install chromium` (and drop the channel) where download works.
 - **Comparison**: the middle differing region uses an LCS DP table capped at 4,000,000 cells; larger differing regions fall back to positional comparison and the UI says so.
 - **Entropy** measures byte diversity only; it cannot identify encryption or protocols.
 - **Decoder** outputs possible interpretations, not protocol meanings.
